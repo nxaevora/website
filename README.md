@@ -5,9 +5,6 @@ The source of the NXAevora website, published at <https://nxaevora.github.io/web
 NXAevora runs Pokémon Legends: Arceus natively on the PC. The project itself lives in
 [nxaevora/NXAevora](https://github.com/nxaevora/NXAevora). This repository holds only the website.
 
-> [!NOTE]
-> The website is under construction.
-
 ## Stack
 
 - [Astro](https://astro.build/) with TypeScript, built as a static site
