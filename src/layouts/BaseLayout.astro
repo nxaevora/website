@@ -1,7 +1,7 @@
 ---
 import '@fontsource/roboto/latin-400.css';
 import '@fontsource/roboto/latin-500.css';
-import '@fontsource/material-symbols-rounded/400.css';
+import symbolFont from '../assets/fonts/material-symbols-rounded-subset.woff2?url&no-inline';
 import '../styles/global.css';
 import { themeCss } from '../styles/theme';
 import DriftBackground from '../components/DriftBackground.astro';
@@ -38,6 +38,7 @@ const ogImage = new URL(withBase('/images/og-image.png'), site).href;
     <link rel="icon" href={withBase('/images/nxaevora-icon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/images/apple-touch-icon.png')} />
     <link rel="alternate" type="application/rss+xml" title="NXAevora blog" href={withBase('/rss.xml')} />
+    <link rel="preload" href={symbolFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={pageTitle} />

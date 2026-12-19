@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-display: block;
+  font-weight: 400;
+  src: url("../assets/fonts/material-symbols-rounded-subset.woff2?no-inline") format("woff2");
+}
+
 @property --nx-button-shape {
   syntax: '<length>';
   inherits: false;
@@ -1070,6 +1078,13 @@ main {
 
   .drift i {
     width: calc(var(--w) * 0.75);
+  }
+}
+
+@media (max-width: 359px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 12px;
   }
 }
 

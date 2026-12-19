@@ -19,6 +19,7 @@ NXAevora runs Pokémon Legends: Arceus natively on the PC. The project itself li
 ```
 website/
   src/
+    assets/fonts/   subset of Material Symbols Rounded and its license
     pages/          one file for each page of the site
     layouts/        BaseLayout: document head, view transitions and drift background
     components/     PageHead, IconPart, NavBar and DriftBackground
@@ -28,6 +29,7 @@ website/
     data/           site data: features, FAQ, post excerpts and icon paths
   public/           files served as they are
     images/         logos and icons
+  scripts/          subset-symbols.py: makes the icon font subset
   mockups/          design mockups, kept for reference
   .github/workflows/  build and deploy workflow
 ```
@@ -39,6 +41,16 @@ npm ci
 npm run dev
 npm run build
 npm run preview
+```
+
+After you add an icon to a page, add its name in alphabetical order to the list in `scripts/subset-symbols.py`
+and run the script. It writes `src/assets/fonts/material-symbols-rounded-subset.woff2` from the Fontsource package.
+The commands are for Windows. On Linux and macOS, use `.venv/bin/` in place of `.venv/Scripts/`.
+
+```sh
+python -m venv .venv
+.venv/Scripts/pip install fonttools brotli
+.venv/Scripts/python scripts/subset-symbols.py
 ```
 
 ## Contributing
