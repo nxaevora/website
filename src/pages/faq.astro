@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import IconPart from '../components/IconPart.astro';
+import NoJsLink from '../components/NoJsLink.astro';
 import { faqItems } from '../data/faq';
 ---
 
@@ -7,39 +10,41 @@ import { faqItems } from '../data/faq';
   title="FAQ"
   description="Answers about the game files, the supported systems, the game version and the project of NXAevora."
 >
-  <section class="panel" aria-labelledby="faq-title">
-    <h1 class="page-title" id="faq-title">FAQ</h1>
-    <p class="page-lede">Short answers about the game files and the project.</p>
+  <PageHead title="FAQ" intro="Answers about the game files, the systems and the project.">
+    <Fragment slot="art">
+      <IconPart part="red" style="width:340px;right:80px;top:-60px" />
+    </Fragment>
+  </PageHead>
+
+  <section class="c8 qa" aria-label="Questions">
+    {
+      faqItems.map((item, index) => (
+        <details id={item.id} open={index === 0}>
+          <summary class="st">
+            {item.question}
+            <span class="s" aria-hidden="true">expand_more</span>
+          </summary>
+          <p>
+            {
+              item.answer.map((part) =>
+                typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>,
+              )
+            }
+          </p>
+        </details>
+      ))
+    }
   </section>
 
-  <section class="panel" aria-label="Frequently asked questions">
-    <div class="faq-list">
-      {
-        faqItems.map((item, index) => (
-          <details class="faq-item" id={item.id} open={index === 0}>
-            <summary class="faq-question">
-              <span class="faq-question-text">{item.question}</span>
-              <span class="material-symbols-rounded faq-icon" aria-hidden="true">expand_more</span>
-            </summary>
-            <div class="faq-answer">
-              <p>
-                {item.answer.map((part) =>
-                  typeof part === 'string' ? (
-                    part
-                  ) : (
-                    <a class="inline-link" href={part.href}>{part.text}</a>
-                  )
-                )}
-              </p>
-            </div>
-          </details>
-        ))
-      }
+  <section class="k c4 panel faq-aside">
+    <h2 class="m">Your question is not here?</h2>
+    <p class="v aside-note">Ask it in an issue on GitHub. Do not attach game files.</p>
+    <div class="btns">
+      <md-filled-tonal-button class="lg" href="https://github.com/nxaevora/NXAevora/issues/new/choose">
+        Open an issue
+      </md-filled-tonal-button>
+      <NoJsLink href="https://github.com/nxaevora/NXAevora/issues/new/choose">Open an issue</NoJsLink>
     </div>
-
-    <p class="faq-more">
-      Your question is not here? <a class="inline-link" href="https://github.com/nxaevora/nxaevora-main/issues">Open an issue on GitHub</a>.
-    </p>
   </section>
 </BaseLayout>
 
@@ -61,67 +66,115 @@ import { faqItems } from '../data/faq';
 </script>
 
 <style>
-  .faq-list {
-    margin-top: 4px;
+  .qa {
+    display: grid;
+    gap: 4px;
+    align-content: start;
   }
 
-  .faq-item {
-    scroll-margin-top: calc(var(--nx-header-space) + 16px);
+  .qa details {
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container);
+    transition:
+      border-radius var(--nx-motion-spring),
+      background-color var(--nx-motion-fx);
   }
 
-  .faq-item + .faq-item {
-    border-top: 1px solid var(--md-sys-color-outline-variant);
+  .qa details:first-child {
+    border-radius: var(--nx-shape-extra-large) var(--nx-shape-extra-large) var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
   }
 
-  .faq-question {
+  .qa details:last-child {
+    border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) var(--nx-shape-extra-large) var(--nx-shape-extra-large);
+  }
+
+  .qa details[open] {
+    border-radius: var(--nx-shape-extra-large);
+    background: var(--md-sys-color-secondary-container);
+  }
+
+  .qa summary {
+    list-style: none;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding-block: 20px;
-    border-radius: var(--md-sys-shape-corner-small);
-    cursor: pointer;
-    list-style: none;
+    gap: 24px;
+    padding: 24px 40px;
+    border-radius: inherit;
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
-  .faq-question::-webkit-details-marker {
+  .qa summary::-webkit-details-marker {
     display: none;
   }
 
-  .faq-question-text {
-    font-size: var(--md-sys-typescale-title-medium-size);
-    line-height: var(--md-sys-typescale-title-medium-line-height);
-    font-weight: 500;
+  .qa summary .s {
+    transition: rotate var(--nx-motion-spring);
   }
 
-  .faq-icon {
-    flex: 0 0 auto;
-    color: var(--md-sys-color-on-surface-variant);
-    transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized);
+  .qa [open] summary .s {
+    rotate: 180deg;
   }
 
-  .faq-item[open] .faq-icon {
-    transform: rotate(180deg);
-  }
-
-  .faq-answer {
-    max-width: 70ch;
-    padding-bottom: 20px;
-    color: var(--md-sys-color-on-surface-variant);
+  .qa details p {
+    padding: 0 40px 32px;
+    max-width: 68ch;
     font-size: var(--md-sys-typescale-body-large-size);
-    line-height: var(--md-sys-typescale-body-large-line-height);
+    line-height: var(--nx-type-answer-line-height);
   }
 
-  .faq-more {
-    margin-top: 28px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-large-size);
-    line-height: var(--md-sys-typescale-body-large-line-height);
+  .qa details a {
+    color: inherit;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .faq-icon {
-      transition: none;
+  .qa details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height var(--nx-motion-spring),
+      opacity var(--nx-motion-fx),
+      content-visibility var(--nx-motion-spring-duration) allow-discrete;
+  }
+
+  .qa details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  .faq-aside {
+    align-self: start;
+  }
+
+  .aside-note {
+    margin-top: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .qa summary {
+      padding: 20px 24px;
+      font-size: var(--nx-type-question-compact-size);
+      line-height: var(--nx-type-question-compact-line-height);
+    }
+
+    .qa details p {
+      padding: 0 24px 24px;
+    }
+
+    .qa details:first-child {
+      border-radius: var(--nx-shape-large) var(--nx-shape-large) var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+    }
+
+    .qa details:last-child {
+      border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) var(--nx-shape-large) var(--nx-shape-large);
+    }
+
+    .qa details[open] {
+      border-radius: var(--nx-shape-large);
     }
   }
 </style>

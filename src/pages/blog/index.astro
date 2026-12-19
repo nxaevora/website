@@ -1,9 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostTransitionStyles from '../../components/PostTransitionStyles.astro';
-import { postTransitionName } from '../../components/postTransition';
+import PageHead from '../../components/PageHead.astro';
+import IconPart from '../../components/IconPart.astro';
+import NoJsLink from '../../components/NoJsLink.astro';
 import { withBase } from '../../components/withBase';
+import { postExcerpt } from '../../data/blog';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -14,40 +16,43 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   title="Blog"
   description="Notes about NXAevora: the port, the engine and the build."
 >
-  <section class="panel" aria-labelledby="blog-title">
-    <div class="section-head">
-      <h1 class="page-title" id="blog-title">Blog</h1>
-      <a class="text-link" href={withBase('/rss.xml')} aria-label="RSS feed of the blog">
-        <span class="material-symbols-rounded" aria-hidden="true">rss_feed</span>
-        RSS
-      </a>
-    </div>
-    <p class="page-lede">Notes about the port, the engine and the build.</p>
+  <PageHead title="Blog" intro="Notes about the port, the engine and the build.">
+    <Fragment slot="art">
+      <IconPart part="green" style="width:640px;right:-60px;bottom:-40px" />
+    </Fragment>
+  </PageHead>
 
-    {
-      posts.length === 0 ? (
-        <p class="post-empty">No posts yet.</p>
-      ) : (
-        <ul class="post-list">
-          {posts.map((post) => {
-            const iso = post.data.date.toISOString().slice(0, 10);
-            return (
-              <li>
-                <a
-                  class="post-row"
-                  href={withBase(`/blog/${post.id}/`)}
-                  style={`view-transition-name: ${postTransitionName(post.id)}`}
-                >
-                  <span class="post-date"><time datetime={iso}>{iso}</time></span>
-                  <span class="post-title">{post.data.title}</span>
-                  <span class="post-excerpt">{post.data.description}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      )
-    }
-  </section>
-  <PostTransitionStyles ids={posts.map((post) => post.id)} />
+  {
+    posts.map((post) => {
+      const iso = post.data.date.toISOString().slice(0, 10);
+      return (
+        <a class="k c12 panel post1 st" href={withBase(`/blog/${post.id}/`)} data-post-link>
+          <div>
+            <time class="v" datetime={iso}>{iso}</time>
+            <h2>{post.data.title}</h2>
+            <p class="v post-excerpt">{postExcerpt(post)}</p>
+          </div>
+          <span class="s round" aria-hidden="true">arrow_forward</span>
+        </a>
+      );
+    })
+  }
+
+  <div class="c12 rss-row">
+    <md-text-button class="lg" href={withBase('/rss.xml')}>
+      <span class="s" slot="icon" aria-hidden="true">rss_feed</span>
+      Follow with RSS
+    </md-text-button>
+    <NoJsLink href={withBase('/rss.xml')}>Follow with RSS</NoJsLink>
+  </div>
 </BaseLayout>
+
+<style>
+  .rss-row {
+    padding: 16px 32px;
+  }
+
+  .post-excerpt {
+    max-width: 60ch;
+  }
+</style>

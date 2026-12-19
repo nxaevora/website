@@ -3,7 +3,7 @@
 The source of the NXAevora website, published at <https://nxaevora.github.io/website/>.
 
 NXAevora runs Pokémon Legends: Arceus natively on the PC. The project itself lives in
-[nxaevora/nxaevora-main](https://github.com/nxaevora/nxaevora-main). This repository holds only the website.
+[nxaevora/NXAevora](https://github.com/nxaevora/NXAevora). This repository holds only the website.
 
 > [!NOTE]
 > The website is under construction.
@@ -20,12 +20,12 @@ NXAevora runs Pokémon Legends: Arceus natively on the PC. The project itself li
 website/
   src/
     pages/          one file for each page of the site
-    layouts/        page layouts shared by the pages
-    components/     reusable UI components
+    layouts/        BaseLayout: document head, view transitions and drift background
+    components/     PageHead, IconPart, NavBar and DriftBackground
     content/blog/   blog posts in Markdown
-    styles/         theme tokens and global styles
-    scripts/        client scripts (Material Web components)
-    data/           site data, such as the feature list
+    styles/         theme tokens (theme.ts) and global styles
+    scripts/        client scripts (Material Web buttons and nightly build data)
+    data/           site data: features, FAQ, post excerpts and icon paths
   public/           files served as they are
     images/         logos and icons
   mockups/          design mockups, kept for reference
@@ -45,7 +45,7 @@ npm run preview
 
 Found a mistake on the site? Open an [issue](https://github.com/nxaevora/website/issues) or send a pull
 request. Issues about NXAevora itself belong in the
-[main repository](https://github.com/nxaevora/nxaevora-main/issues).
+[main repository](https://github.com/nxaevora/NXAevora/issues).
 
 ## Legal
 

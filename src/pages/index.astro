@@ -1,401 +1,324 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import IconOutline from '../components/IconOutline.astro';
-import PostTransitionStyles from '../components/PostTransitionStyles.astro';
-import { postTransitionName } from '../components/postTransition';
-import { features, statusLabels } from '../data/features';
+import PageHead from '../components/PageHead.astro';
+import IconPart from '../components/IconPart.astro';
+import NoJsLink from '../components/NoJsLink.astro';
+import { features, statusLabels, type FeatureStatus } from '../data/features';
 import { withBase } from '../components/withBase';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 
-const homeFeatures = features.filter((feature) => feature.home);
+const statuses: FeatureStatus[] = ['implemented', 'experimental', 'planned'];
+const homeGroups = statuses.map((status) => ({
+  status,
+  label: statusLabels[status],
+  items: features
+    .filter((feature) => feature.status === status && feature.homeOrder !== undefined)
+    .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0)),
+}));
 ---
 
 <BaseLayout
   title="NXAevora"
   description="NXAevora runs Pokemon Legends Arceus natively on Windows. The game code is compiled ahead of time with ScarletNX, a static recompiler."
 >
-  <aside class="alpha-notice" aria-label="Project state">
-    <span class="material-symbols-rounded alpha-icon" aria-hidden="true">warning</span>
-    <div class="alpha-body">
-      <p class="alpha-title">Alpha: not ready for general use</p>
-      <p class="alpha-text">NXAevora is in alpha. Builds, settings and steps can change at any time.</p>
-    </div>
-  </aside>
-
-  <section class="panel hero-panel">
-    <div class="hero-copy">
-      <h1><span class="hl-primary">NXAevora</span> runs Pokemon Legends Arceus <span class="hl-red">natively</span></h1>
-      <p class="hero-lede">The game code is compiled ahead of time with ScarletNX, a static recompiler. No emulator runs at play time.</p>
-      <div class="hero-actions">
-        <md-outlined-button trailing-icon href="https://github.com/nxaevora/nxaevora-main/blob/main/docs/build/engine-build.md">
-          <span class="material-symbols-rounded" slot="icon" aria-hidden="true">chevron_right</span>
-          Read the build steps
-        </md-outlined-button>
-        <md-text-button href="https://github.com/nxaevora/nxaevora-main">View on GitHub</md-text-button>
+  <PageHead
+    variant="hero"
+    title="Pokemon Legends Arceus, compiled for your PC"
+    intro="NXAevora turns your own copy of the game into a Windows program. No CPU emulation runs at play time."
+  >
+    <Fragment slot="art">
+      <div class="mark">
+        <IconPart part="blue" style="left:19.53%;top:11.72%;width:44.26%" />
+        <IconPart part="red" style="left:54.29%;top:34.63%;width:40.88%" />
+        <IconPart part="green" style="left:4.95%;top:62.88%;width:63.79%" />
       </div>
-    </div>
+    </Fragment>
+  </PageHead>
 
-    <div class="hero-art" aria-hidden="true">
-      <IconOutline />
+  <section class="k night">
+    <div class="top">
+      <div>
+        <h2 data-n="title">Latest nightly build</h2>
+        <p><span data-n="text">NXAevora Engine for Windows 11 x64. The zip holds no game files.</span></p>
+      </div>
+      <span class="s ic" aria-hidden="true">bedtime</span>
+    </div>
+    <md-filled-button class="lg night-btn on-green" href="https://github.com/nxaevora/NXAevora-Nightly/releases/latest">
+      <span class="s" slot="icon" aria-hidden="true">download</span>
+      Get the nightly build
+    </md-filled-button>
+    <NoJsLink href="https://github.com/nxaevora/NXAevora-Nightly/releases/latest">Get the nightly build</NoJsLink>
+  </section>
+
+  <section class="k alpha">
+    <span class="s ic" aria-hidden="true">bug_report</span>
+    <div>
+      <h2>Alpha, with bugs</h2>
+      <p>There is no stable release. Expect crashes and differences from the game, and report the ones that you find.</p>
     </div>
   </section>
 
-  <div class="panel-row">
-    <section class="panel stats-panel" aria-labelledby="stats-title">
-      <h2 id="stats-title">The project</h2>
-      <dl class="stat-list">
-        <div>
-          <dt>contributors</dt>
-          <dd class="stat-value">2</dd>
-        </div>
-        <div>
-          <dt>commits to the <a href="https://github.com/nxaevora/nxaevora-main/commits/main/">main repository</a></dt>
-          <!-- The page reads the live count from the GitHub API. The number here is the count on 2026-11-27, shown when the API does not answer. -->
-          <dd class="stat-value" id="commit-count">1,165</dd>
-        </div>
-      </dl>
-    </section>
-
-    <figure class="shot-panel">
+  <section class="k shot">
+    <div class="win">
       <img
         src={withBase('/images/nxaevora-footage.webp')}
-        width="1920"
-        height="1080"
-        loading="lazy"
-        decoding="async"
-        alt="The NXAevora Engine menu on Windows 11, with the Graphics settings open"
+        alt="The NXAevora Engine menu with the Graphics settings open"
       />
-    </figure>
-  </div>
-
-  <section class="panel" aria-labelledby="now-title">
-    <div class="section-head">
-      <h2 id="now-title">Working now</h2>
-      <a class="text-link" href={withBase('/features/')}>All features<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
     </div>
-    <ul class="row-list">
-      {
-        homeFeatures.map((feature) => (
-          <li>
-            <div>
-              <span class="row-title">{feature.title}</span>
-              {feature.detail && <span class="row-detail">{feature.detail}</span>}
-            </div>
-            <span class={`tag tag-${feature.status}`}>{statusLabels[feature.status]}</span>
-          </li>
-        ))
-      }
-    </ul>
+  </section>
+
+  <section class="k menu">
+    <h2>Press F2 in the game to open the engine menu</h2>
+    <div>
+      <p class="v">Set the render resolution, shadows, VSync and anti-aliasing while the game runs. Some settings apply after a restart.</p>
+      <md-filled-tonal-button class="lg menu-guide" href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/README.md">
+        Read the player guides
+      </md-filled-tonal-button>
+      <NoJsLink href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/README.md">Read the player guides</NoJsLink>
+    </div>
+  </section>
+
+  <section class="k feat">
+    <h2>State of the features</h2>
+    {
+      homeGroups.map((group) => (
+        <div>
+          <span class:list={['tag', group.status]}>{group.label}</span>
+          <ul class:list={['list', { v: group.status === 'planned' }]}>
+            {group.items.map((feature) => (
+              <li>{feature.homeTitle ?? feature.title}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+    <md-filled-tonal-button class="lg feat-link" href={withBase('/features/')}>See all features</md-filled-tonal-button>
+    <NoJsLink href={withBase('/features/')}>See all features</NoJsLink>
   </section>
 
   {
-    posts.length > 0 && (
-      <section class="panel" aria-labelledby="blog-title">
-        <h2 id="blog-title">Latest posts</h2>
-        {posts.map((post) => {
-          const iso = post.data.date.toISOString().slice(0, 10);
-          return (
-            <a
-              class="post-item"
-              href={withBase(`/blog/${post.id}/`)}
-              style={`view-transition-name: ${postTransitionName(post.id)}`}
-            >
-              <span class="post-date"><time datetime={iso}>{iso}</time></span>
-              <span class="post-title">{post.data.title}</span>
-            </a>
-          );
-        })}
-      </section>
-    )
+    posts.map((post) => {
+      const iso = post.data.date.toISOString().slice(0, 10);
+      return (
+        <a class="k blog st" href={withBase(`/blog/${post.id}/`)} data-post-link>
+          <div>
+            <p class="v"><time datetime={iso}>{iso}</time></p>
+            <h2>{post.data.title}</h2>
+          </div>
+          <span class="s" aria-hidden="true">arrow_forward</span>
+        </a>
+      );
+    })
   }
-  <PostTransitionStyles ids={posts.map((post) => post.id)} />
+
+  <footer class="foot sm v">
+    <p>NXAevora is an independent project. It is not affiliated with or endorsed by Nintendo, The Pokemon Company or Game Freak. You must own the game to use NXAevora. It contains no game files.</p>
+    <a href="https://github.com/nxaevora/NXAevora">Source on GitHub</a>
+  </footer>
 </BaseLayout>
 
-<script>
-  // Live commit count of the main repository: one commit per page, so the page number of rel="last" is the count.
-  const commitCount = document.getElementById('commit-count');
-
-  const showCommitCount = (count: number): void => {
-    if (commitCount) commitCount.textContent = count.toLocaleString('en-US');
-  };
-
-  const readCommitCount = async (): Promise<void> => {
-    const key = 'nx-commit-count';
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(key) ?? 'null') as
-        | { count: number; time: number }
-        | null;
-      if (cached && Date.now() - cached.time < 10 * 60 * 1000) {
-        showCommitCount(cached.count);
-        return;
-      }
-    } catch {
-      // Storage is not available: read the API.
-    }
-
-    try {
-      const response = await fetch(
-        'https://api.github.com/repos/nxaevora/nxaevora-main/commits?per_page=1&sha=main',
-        { headers: { Accept: 'application/vnd.github+json' } },
-      );
-      if (!response.ok) return;
-      const link = response.headers.get('Link') ?? '';
-      const match = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
-      const count = match ? Number(match[1]) : ((await response.json()) as unknown[]).length;
-      showCommitCount(count);
-      try {
-        sessionStorage.setItem(key, JSON.stringify({ count, time: Date.now() }));
-      } catch {
-        // Storage is not available: the count is not cached.
-      }
-    } catch {
-      // Network error: keep the number in the HTML.
-    }
-  };
-
-  void readCommitCount();
-</script>
-
 <style>
-  .alpha-notice {
+  .night {
+    grid-column: span 7;
+    min-height: 380px;
     display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 16px 20px;
-    border-left: 3px solid var(--nx-color-red);
-    border-radius: var(--md-sys-shape-corner-small);
-    background: var(--nx-color-alert-container);
-    color: var(--nx-color-on-alert-container);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    border-radius: var(--nx-shape-extra-large) var(--nx-shape-extra-large) var(--nx-shape-leaf) var(--nx-shape-extra-large);
+    background: var(--nx-color-green);
+    color: var(--nx-color-on-green);
   }
 
-  .alpha-icon {
-    flex: 0 0 auto;
-    font-size: 24px;
-    color: var(--md-sys-color-error);
+  .night .top p {
+    margin-top: 12px;
   }
 
-  .alpha-title {
-    font-size: var(--md-sys-typescale-title-medium-size);
-    line-height: var(--md-sys-typescale-title-medium-line-height);
-    font-weight: 700;
-    color: var(--md-sys-color-error);
+  .night .ic {
+    background: var(--nx-color-on-green);
+    color: var(--nx-color-green);
   }
 
-  .alpha-text {
-    margin-top: 2px;
+  .night-btn {
+    align-self: flex-start;
+  }
+
+  .alpha {
+    grid-column: span 5;
+  }
+
+  .shot {
+    grid-column: span 7;
+    display: grid;
+    align-items: end;
+    padding: 48px 0 0 48px;
+    background: var(--md-sys-color-surface-container);
+  }
+
+  .win {
+    overflow: hidden;
+    aspect-ratio: 960 / 562;
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+
+  .shot .win {
+    border-radius: var(--nx-shape-window) 0 0 0;
+  }
+
+  .win img {
+    display: block;
+    width: 201%;
+    margin: -24.1% 0 0 -50.5%;
+  }
+
+  .menu {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    background: var(--md-sys-color-surface-container);
+  }
+
+  .menu-guide {
+    margin-top: 24px;
+  }
+
+  .feat {
+    grid-column: 1 / -1;
+    padding: 64px 48px;
+  }
+
+  .feat > div {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 40px;
+  }
+
+  .feat .tag {
+    justify-self: start;
+    margin-top: 10px;
+    padding: 4px 12px;
     font-size: var(--md-sys-typescale-body-medium-size);
     line-height: var(--md-sys-typescale-body-medium-line-height);
   }
 
-  .hero-panel {
-    position: relative;
-    overflow: hidden;
+  .feat-link {
+    margin-top: 40px;
+  }
+
+  .list {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 32px;
+    font-size: var(--md-sys-typescale-headline-small-size);
+    line-height: var(--md-sys-typescale-headline-small-line-height);
+    letter-spacing: 0;
+  }
+
+  .blog {
+    grid-column: 1 / -1;
+    display: flex;
     align-items: center;
     gap: 32px;
-  }
-
-  .hero-copy {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-panel h1 {
-    font-size: var(--md-sys-typescale-display-medium-size);
-    line-height: var(--md-sys-typescale-display-medium-line-height);
-    font-weight: 500;
-    letter-spacing: -0.015625rem;
-    text-wrap: balance;
-  }
-
-  .hl-primary {
-    color: var(--md-sys-color-primary);
-  }
-
-  .hl-red {
-    color: var(--nx-color-red);
-  }
-
-  .hero-lede {
-    max-width: 46ch;
-    margin-top: 16px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-large-size);
-    line-height: var(--md-sys-typescale-body-large-line-height);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    margin-top: 28px;
-  }
-
-  .hero-actions md-outlined-button {
-    --md-outlined-button-icon-size: 18px;
-  }
-
-  .hero-actions md-outlined-button .material-symbols-rounded {
-    font-size: 18px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-art {
-    position: relative;
-    align-self: stretch;
-    min-height: 300px;
-  }
-
-  .hero-art :global(svg) {
-    position: absolute;
-    top: -80px;
-    right: -120px;
-    width: 440px;
-    height: 440px;
-    fill: none;
-    stroke: var(--md-sys-color-outline-variant);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  @media (max-width: 900px) {
-    .hero-art {
-      display: none;
-    }
-
-    .hero-panel {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .hero-panel h1 {
-      font-size: var(--md-sys-typescale-display-small-size);
-      line-height: var(--md-sys-typescale-display-small-line-height);
-      letter-spacing: 0;
-    }
-  }
-
-  .panel-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: 24px;
-    align-items: stretch;
-  }
-
-  @media (max-width: 760px) {
-    .panel-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  .shot-panel {
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--md-sys-color-outline-variant);
-    border-radius: var(--md-sys-shape-corner-extra-large);
-    background: var(--md-sys-color-surface-container-low);
-  }
-
-  .shot-panel img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .stat-list {
-    display: grid;
-    gap: 28px;
-    margin: 24px 0 0;
-  }
-
-  .stat-list div {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-
-  .stat-list dt {
-    font-size: var(--md-sys-typescale-body-large-size);
-    line-height: 1.5;
-    color: var(--md-sys-color-on-surface-variant);
-  }
-
-  .stat-list dt a {
-    color: var(--md-sys-color-primary);
-  }
-
-  .stat-value {
-    margin: 0;
-    font-size: 57px;
-    line-height: 1.1;
-    font-weight: 500;
-    letter-spacing: -0.25px;
-    font-variant-numeric: tabular-nums;
-    color: var(--md-sys-color-on-surface);
-  }
-
-  @media (max-width: 600px) {
-    .stat-value {
-      font-size: 45px;
-    }
-  }
-
-  .post-item {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 4px 16px;
-    margin-top: 20px;
-    padding-block: 16px 4px;
-    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding: 40px 48px;
+    background: var(--md-sys-color-surface-container);
+    color: inherit;
     text-decoration: none;
   }
 
-  .post-item::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: transparent;
-    pointer-events: none;
-    transition: background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  .blog > div {
+    display: contents;
   }
 
-  .post-item:hover::after {
-    background: var(--nx-state-hover);
+  .blog h2 {
+    font-size: var(--md-sys-typescale-headline-medium-size);
+    line-height: var(--md-sys-typescale-headline-medium-line-height);
   }
 
-  .post-item:focus-visible::after {
-    background: var(--nx-state-focus);
+  .blog .s {
+    margin-left: auto;
+    transition: translate var(--nx-motion-spring-fast);
   }
 
-  .post-item:active::after {
-    background: var(--nx-state-pressed);
+  .blog:hover > .s {
+    translate: 8px 0;
   }
 
-  @media (max-width: 600px) {
-    .post-title {
+  .foot {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    justify-content: space-between;
+    padding: 24px 48px 0;
+  }
+
+  .foot p {
+    max-width: 80ch;
+  }
+
+  @media (max-width: 1100px) {
+    .night,
+    .alpha,
+    .shot,
+    .menu {
       grid-column: 1 / -1;
-      margin-top: 4px;
     }
   }
 
-  .post-item:hover .post-title {
-    color: var(--md-sys-color-primary);
+  @media (max-width: 760px) {
+    .night {
+      min-height: 300px;
+      border-radius: var(--nx-shape-large) var(--nx-shape-large) var(--nx-shape-leaf-compact) var(--nx-shape-large);
+    }
+
+    .shot {
+      padding: 28px 0 0 28px;
+    }
+
+    .feat {
+      padding: 28px;
+    }
+
+    .feat > div {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .list {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: var(--nx-type-card-title-compact-size);
+      line-height: var(--nx-type-card-title-compact-line-height);
+    }
+
+    .blog {
+      gap: 16px;
+      padding: 24px 28px;
+    }
+
+    .blog > div {
+      display: block;
+    }
+
+    .blog h2 {
+      font-size: var(--nx-type-card-title-compact-size);
+      line-height: var(--nx-type-card-title-compact-line-height);
+    }
+
+    .blog p {
+      font-size: var(--md-sys-typescale-body-medium-size);
+    }
+
+    .foot {
+      padding: 24px 28px 16px;
+    }
   }
 </style>

@@ -4,7 +4,8 @@ import '@fontsource/roboto/latin-500.css';
 import '@fontsource/material-symbols-rounded/400.css';
 import '../styles/global.css';
 import { themeCss } from '../styles/theme';
-import SiteHeader from '../components/SiteHeader.astro';
+import DriftBackground from '../components/DriftBackground.astro';
+import NavBar from '../components/NavBar.astro';
 import { withBase } from '../components/withBase';
 
 interface Props {
@@ -42,25 +43,90 @@ const ogImage = new URL(withBase('/images/nxaevora-icon.svg'), site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:url" content={canonical} />
     <style is:inline set:html={themeCss()}></style>
+    <noscript>
+      <style is:inline>
+        md-filled-button,
+        md-filled-tonal-button,
+        md-outlined-button,
+        md-text-button {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <script is:inline>
+      (() => {
+        // The pause control writes nx-still. Apply it before the first paint.
+        try {
+          if (localStorage.getItem('nx-still') === '1') {
+            document.documentElement.classList.add('still');
+          }
+        } catch {}
+        // First visit of the session: the icon parts join. Later page changes use the cross-document view transition.
+        try {
+          if (!sessionStorage.getItem('nx-seen')) {
+            document.documentElement.classList.add('first');
+            sessionStorage.setItem('nx-seen', '1');
+          }
+        } catch {}
+        // Only the clicked post title moves into the title of the post page.
+        addEventListener('click', (event) => {
+          if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          ) {
+            return;
+          }
+          const target = event.target;
+          const title = target instanceof Element ? target.closest('a[data-post-link]')?.querySelector('h2') : null;
+          if (title instanceof HTMLElement) {
+            for (const other of document.querySelectorAll('a[data-post-link] h2')) {
+              if (other !== title && other instanceof HTMLElement) other.style.viewTransitionName = '';
+            }
+            title.style.viewTransitionName = 'post';
+          }
+        });
+        addEventListener('pageswap', () => {
+          try {
+            sessionStorage.setItem('nx-scroll', String(scrollY));
+          } catch {}
+        });
+        addEventListener('pagereveal', (event) => {
+          const clearPostNames = () => {
+            for (const title of document.querySelectorAll('a[data-post-link] h2')) {
+              if (title instanceof HTMLElement) title.style.viewTransitionName = '';
+            }
+          };
+          if (!event.viewTransition) {
+            clearPostNames();
+            return;
+          }
+          // The old page fades out at its own scroll position.
+          try {
+            document.documentElement.style.setProperty(
+              '--scroll-diff',
+              `${scrollY - Number(sessionStorage.getItem('nx-scroll'))}px`,
+            );
+          } catch {}
+          document.documentElement.classList.remove('first');
+          event.viewTransition.finished.then(clearPostNames, clearPostNames);
+        });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <div class="page-bg" aria-hidden="true">
-      <span class="bg-one"></span>
-      <span class="bg-two"></span>
-      <span class="bg-three"></span>
-      <span class="bg-four"></span>
-    </div>
-
-    <SiteHeader />
-
-    <main id="main" class="column main-stack">
+    <DriftBackground />
+    <main id="main">
       <slot />
     </main>
-
+    <NavBar />
     <script>
       import '../scripts/material';
+      import '../scripts/nightly';
     </script>
   </body>
 </html>

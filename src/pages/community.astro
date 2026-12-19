@@ -1,166 +1,225 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import IconPart from '../components/IconPart.astro';
+import NoJsLink from '../components/NoJsLink.astro';
 ---
 
 <BaseLayout
   title="Community"
   description="How to report a bug, suggest a change and read the contributing guide for NXAevora, and the people who develop it on GitHub."
 >
-  <section class="panel" aria-labelledby="community-title">
-    <h1 class="page-title" id="community-title">Community</h1>
-    <p class="page-lede">NXAevora is developed in the open on GitHub.</p>
+  <PageHead title="Community" intro="NXAevora is developed in the open on GitHub.">
+    <Fragment slot="art">
+      <IconPart part="red" style="width:250px;right:40px;top:100px" />
+      <IconPart part="blue" style="width:270px;right:230px;top:-50px" />
+    </Fragment>
+  </PageHead>
+
+  <section class="k c5 col report">
+    <span class="s ic" aria-hidden="true">bug_report</span>
+    <div>
+      <h2>Found a bug in a nightly build?</h2>
+      <p>Open an issue and name the build, with its date or its short commit.</p>
+      <div class="btns">
+        <md-filled-button class="lg report-btn" href="https://github.com/nxaevora/NXAevora/issues/new/choose">
+          Report a bug
+        </md-filled-button>
+        <NoJsLink href="https://github.com/nxaevora/NXAevora/issues/new/choose">Report a bug</NoJsLink>
+      </div>
+    </div>
   </section>
 
-  <section class="panel" aria-labelledby="involved-title">
-    <h2 id="involved-title">Get involved</h2>
-    <ul class="get-list">
-      <li>
-        <a class="get-row" href="https://github.com/nxaevora/nxaevora-main/issues/new/choose">
-          <span class="material-symbols-rounded get-icon" aria-hidden="true">bug_report</span>
-          <div>
-            <span class="row-title">Report a bug</span>
-            <span class="row-detail">Found a bug the developers do not know about? Open an issue.</span>
-          </div>
-          <span class="material-symbols-rounded get-arrow" aria-hidden="true">arrow_forward</span>
-        </a>
-      </li>
-      <li>
-        <a class="get-row" href="https://github.com/nxaevora/nxaevora-main/pulls">
-          <span class="material-symbols-rounded get-icon" aria-hidden="true">fork_right</span>
-          <div>
-            <span class="row-title">Suggest a change</span>
-            <span class="row-detail">Have a suggestion about the code? Send a pull request.</span>
-          </div>
-          <span class="material-symbols-rounded get-arrow" aria-hidden="true">arrow_forward</span>
-        </a>
-      </li>
-      <li>
-        <a class="get-row" href="https://github.com/nxaevora/nxaevora-main/blob/main/CONTRIBUTING.md">
-          <span class="material-symbols-rounded get-icon" aria-hidden="true">menu_book</span>
-          <div>
-            <span class="row-title">Read the contributing guide</span>
-            <span class="row-detail">Read CONTRIBUTING before you start.</span>
-          </div>
-          <span class="material-symbols-rounded get-arrow" aria-hidden="true">arrow_forward</span>
-        </a>
-      </li>
-    </ul>
+  <div class="c7 act">
+    <a class="st" href="https://github.com/nxaevora/NXAevora/pulls">
+      <span class="s" aria-hidden="true">fork_right</span>
+      <div>
+        <h2>Suggest a change</h2>
+        <p>Send a pull request. Keep one pull request for one subject.</p>
+      </div>
+      <span class="s" aria-hidden="true">arrow_forward</span>
+    </a>
+    <a class="st" href="https://github.com/nxaevora/NXAevora/blob/main/CONTRIBUTING.md">
+      <span class="s" aria-hidden="true">menu_book</span>
+      <div>
+        <h2>Read the contributing guide</h2>
+        <p>It tells what a change must follow.</p>
+      </div>
+      <span class="s" aria-hidden="true">arrow_forward</span>
+    </a>
+    <a class="st" href="https://github.com/nxaevora/NXAevora">
+      <span class="s" aria-hidden="true">code</span>
+      <div>
+        <h2>Open the source code</h2>
+        <p>GNU General Public License, version 3 or later.</p>
+      </div>
+      <span class="s" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+
+  <div class="c12 devs">
+    <h2>Developers</h2>
+  </div>
+
+  <section class="k c7 panel dev">
+    <img src="https://github.com/Azuloma.png?size=224" alt="" loading="lazy" />
+    <div>
+      <h3>Azunel</h3>
+      <p class="v">Project owner and one of the main developers. Works on the native path, the launcher and the refactor of the code.</p>
+      <div class="btns">
+        <md-outlined-button href="https://github.com/Azuloma">GitHub profile</md-outlined-button>
+        <NoJsLink href="https://github.com/Azuloma">GitHub profile of Azunel</NoJsLink>
+      </div>
+    </div>
   </section>
 
-  <section class="panel" aria-labelledby="developers-title">
-    <h2 id="developers-title">Developers</h2>
-    <ul class="dev-grid">
-      <li class="dev-card">
-        <img class="dev-avatar" src="https://github.com/Azuloma.png?size=160" alt="" width="64" height="64" loading="lazy" />
-        <div>
-          <h3 class="dev-name">Azunel</h3>
-          <p class="dev-role">Project owner and one of the main developers. Works on the native path, the launcher and the refactor of the code.</p>
-        </div>
-        <a class="text-link" href="https://github.com/Azuloma" aria-label="GitHub profile of Azunel">GitHub profile<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
-      </li>
-      <li class="dev-card">
-        <img class="dev-avatar" src="https://github.com/colardocookie.png?size=160" alt="" width="64" height="64" loading="lazy" />
-        <div>
-          <h3 class="dev-name">colardocookie</h3>
-          <p class="dev-role">Works on patches that improve the game quality, such as accurate dynamic FPS and research into motion vectors.</p>
-        </div>
-        <a class="text-link" href="https://github.com/colardocookie" aria-label="GitHub profile of colardocookie">GitHub profile<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="panel" aria-labelledby="source-title">
-    <h2 id="source-title">Source code</h2>
-    <p class="section-note">NXAevora is free software under the GNU General Public License, version 3 or later.</p>
-    <a class="text-link source-link" href="https://github.com/nxaevora/nxaevora-main">Open the repository<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+  <section class="k c5 panel dev">
+    <img src="https://github.com/colardocookie.png?size=224" alt="" loading="lazy" />
+    <div>
+      <h3>colardocookie</h3>
+      <p class="v">Works on game quality patches, such as accurate dynamic FPS, temporal anti-aliasing and AI upscaling.</p>
+      <div class="btns">
+        <md-outlined-button href="https://github.com/colardocookie">GitHub profile</md-outlined-button>
+        <NoJsLink href="https://github.com/colardocookie">GitHub profile of colardocookie</NoJsLink>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .get-list {
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--md-sys-color-outline-variant);
+  .report {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
   }
 
-  .get-list > li {
-    border-bottom: 1px solid var(--md-sys-color-outline-variant);
-  }
-
-  .get-list > li:last-child {
-    border-bottom: 0;
-  }
-
-  .get-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 4px 16px;
-    padding-block: 18px;
-    border-radius: var(--md-sys-shape-corner-small);
-    color: var(--md-sys-color-on-surface);
-    text-decoration: none;
-  }
-
-  .get-icon {
+  .report .ic {
+    background: var(--md-sys-color-on-primary);
     color: var(--md-sys-color-primary);
   }
 
-  .get-arrow {
-    color: var(--md-sys-color-on-surface-variant);
-  }
-
-  .get-row:hover .get-arrow {
-    color: var(--md-sys-color-primary);
-  }
-
-  .dev-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .dev-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 24px;
-    border-radius: var(--md-sys-shape-corner-large);
-    background: var(--md-sys-color-surface-container);
-  }
-
-  .dev-avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: var(--md-sys-shape-corner-full);
-    background: var(--md-sys-color-surface-container-high);
-  }
-
-  .dev-name {
-    font-size: var(--md-sys-typescale-title-large-size);
-    line-height: var(--md-sys-typescale-title-large-line-height);
-    font-weight: 500;
-  }
-
-  .dev-role {
-    margin-top: 4px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-medium-size);
-    line-height: var(--md-sys-typescale-body-medium-line-height);
-  }
-
-  .source-link {
+  .report p {
     margin-top: 12px;
   }
 
-  @media (max-width: 600px) {
-    .dev-grid {
-      grid-template-columns: minmax(0, 1fr);
+  .report-btn {
+    --md-filled-button-container-color: var(--md-sys-color-on-primary);
+    --md-filled-button-label-text-color: var(--md-sys-color-primary);
+    --md-filled-button-hover-label-text-color: var(--md-sys-color-primary);
+    --md-filled-button-focus-label-text-color: var(--md-sys-color-primary);
+    --md-filled-button-pressed-label-text-color: var(--md-sys-color-primary);
+    --md-filled-button-hover-state-layer-color: var(--md-sys-color-primary);
+    --md-filled-button-pressed-state-layer-color: var(--md-sys-color-primary);
+  }
+
+  .act {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .act a {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+    padding: 32px 40px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container);
+    color: inherit;
+    text-decoration: none;
+    transition: border-radius var(--nx-motion-spring-fast);
+  }
+
+  .act a:first-child {
+    border-radius: var(--nx-shape-extra-large) var(--nx-shape-extra-large) var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+  }
+
+  .act a:last-child {
+    border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) var(--nx-shape-extra-large) var(--nx-shape-extra-large);
+  }
+
+  .act a.st:hover {
+    border-radius: var(--nx-shape-extra-large);
+  }
+
+  .act a.st:active {
+    border-radius: var(--nx-shape-rounded);
+  }
+
+  .act p {
+    margin-top: 4px;
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .act .s:last-child {
+    margin-left: auto;
+  }
+
+  .act h2 {
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: 0;
+  }
+
+  .devs {
+    padding: 40px 48px 8px;
+  }
+
+  .dev {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .dev img {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: var(--md-sys-color-surface-container-highest);
+  }
+
+  .dev p {
+    margin-top: 8px;
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+  }
+
+  .dev .btns {
+    margin-top: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .act a {
+      gap: 16px;
+      padding: 24px;
+    }
+
+    .act a:first-child {
+      border-radius: var(--nx-shape-large) var(--nx-shape-large) var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+    }
+
+    .act a:last-child {
+      border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) var(--nx-shape-large) var(--nx-shape-large);
+    }
+
+    .act a.st:hover {
+      border-radius: var(--nx-shape-large);
+    }
+
+    .devs {
+      padding: 24px 28px 8px;
+    }
+
+    .dev {
+      gap: 20px;
+    }
+
+    .dev img {
+      width: 72px;
+      height: 72px;
     }
   }
 </style>

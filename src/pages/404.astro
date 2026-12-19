@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import IconOutline from '../components/IconOutline.astro';
+import PageHead from '../components/PageHead.astro';
+import IconPart from '../components/IconPart.astro';
+import NoJsLink from '../components/NoJsLink.astro';
 import { withBase } from '../components/withBase';
 ---
 
@@ -9,78 +11,47 @@ import { withBase } from '../components/withBase';
   description="The page that you asked for does not exist or has moved."
   noindex
 >
-  <section class="panel not-found-panel" aria-labelledby="not-found-title">
-    <IconOutline class="not-found-art" />
-
-    <p class="not-found-code">404</p>
-    <h1 class="not-found-title" id="not-found-title">Page not found</h1>
-    <p class="not-found-text">The page you are looking for does not exist or has moved.</p>
-
-    <div class="not-found-actions">
-      <md-filled-button href={withBase('/')}>
-        <span class="material-symbols-rounded" slot="icon" aria-hidden="true">home</span>
+  <PageHead class="lost" title="Page not found" intro="Error 404. The page does not exist or has moved.">
+    <Fragment slot="art">
+      <div class="mark">
+        <IconPart part="blue" style="left:22%;top:2%;width:39%;rotate:-24deg" />
+        <IconPart part="red" style="left:60%;top:6%;width:36%;rotate:38deg" />
+        <IconPart part="green" style="left:10%;top:66%;width:60%;rotate:14deg" />
+      </div>
+    </Fragment>
+    <Fragment slot="actions">
+      <md-filled-button class="lg" href={withBase('/')}>
+        <span class="s" aria-hidden="true" {...{ slot: 'icon' }}>home</span>
         Go to Home
       </md-filled-button>
-      <md-text-button href={withBase('/faq/')}>Read the FAQ</md-text-button>
-    </div>
-  </section>
+      <NoJsLink href={withBase('/')}>Go to Home</NoJsLink>
+      <md-text-button class="lg" href={withBase('/faq/')}>Read the FAQ</md-text-button>
+      <NoJsLink href={withBase('/faq/')}>Read the FAQ</NoJsLink>
+    </Fragment>
+  </PageHead>
 </BaseLayout>
 
 <style>
-  .not-found-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 60vh;
-    padding-block: 64px;
-    text-align: center;
+  :global(.head.lost) {
+    min-height: 720px;
   }
 
-  .not-found-panel :global(.not-found-art) {
-    width: 96px;
-    height: 96px;
-    fill: none;
-    stroke: var(--md-sys-color-outline-variant);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  :global(.lost .mark) {
+    position: absolute;
+    right: 40px;
+    top: 30px;
+    width: min(47%, 660px);
   }
 
-  .not-found-code {
-    margin-top: 24px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-label-large-size);
-    line-height: var(--md-sys-typescale-label-large-line-height);
-    font-weight: 500;
-  }
+  @media (max-width: 760px) {
+    :global(.head.lost) {
+      min-height: 690px;
+    }
 
-  .not-found-title {
-    margin-top: 4px;
-    font-size: var(--md-sys-typescale-headline-large-size);
-    line-height: var(--md-sys-typescale-headline-large-line-height);
-    font-weight: 500;
-  }
-
-  .not-found-text {
-    max-width: 44ch;
-    margin-top: 12px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-large-size);
-    line-height: var(--md-sys-typescale-body-large-line-height);
-  }
-
-  .not-found-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 8px 12px;
-    margin-top: 32px;
-  }
-
-  .not-found-actions md-filled-button .material-symbols-rounded {
-    font-size: 18px;
-    line-height: 1;
+    :global(.lost .mark) {
+      width: 270px;
+      right: 10px;
+      top: 72px;
+    }
   }
 </style>

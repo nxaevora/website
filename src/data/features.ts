@@ -4,7 +4,8 @@ export interface Feature {
   title: string;
   detail?: string;
   status: FeatureStatus;
-  home?: boolean;
+  homeTitle?: string;
+  homeOrder?: number;
 }
 
 export const statusLabels: Record<FeatureStatus, string> = {
@@ -16,56 +17,85 @@ export const statusLabels: Record<FeatureStatus, string> = {
 export const features: Feature[] = [
   {
     title: 'Native NVN processing',
-    detail: 'Bypasses the command stream of the library. Complete, in maintenance.',
+    detail: 'Bypasses the command stream built by the library. Complete, with bug fixes only.',
     status: 'implemented',
-    home: true,
+    homeTitle: 'Native NVN processing',
+    homeOrder: 1,
   },
   {
-    title: 'FXAA and SMAA anti-aliasing',
+    title: 'Accurate dynamic FPS patch',
+    detail: 'In maintenance, with bug fixes only.',
     status: 'implemented',
-    home: true,
+    homeTitle: 'Dynamic FPS patch',
+    homeOrder: 2,
+  },
+  {
+    title: 'Native mouse camera',
+    detail: 'In testing.',
+    status: 'implemented',
+    homeTitle: 'Mouse camera',
+    homeOrder: 8,
+  },
+  {
+    title: 'FXAA, SMAA and TAA anti-aliasing',
+    status: 'implemented',
+    homeTitle: 'FXAA, SMAA and TAA',
+    homeOrder: 3,
   },
   {
     title: 'Bilinear and bicubic scaling',
     status: 'implemented',
-    home: true,
-  },
-  {
-    title: 'Native mouse camera controls',
-    detail: 'In testing.',
-    status: 'implemented',
-  },
-  {
-    title: 'Accurate dynamic FPS patch',
-    detail: 'In maintenance.',
-    status: 'implemented',
-  },
-  {
-    title: 'Temporal anti-aliasing (TAA)',
-    status: 'experimental',
-  },
-  {
-    title: 'DLSS, FSR 3.1 and XeSS upscaling',
-    status: 'experimental',
+    homeTitle: 'Bilinear and bicubic scaling',
+    homeOrder: 4,
   },
   {
     title: 'Intel XeGTAO ambient occlusion',
+    status: 'implemented',
+    homeTitle: 'XeGTAO',
+    homeOrder: 5,
+  },
+  {
+    title: 'Subsurface scattering',
+    status: 'implemented',
+    homeTitle: 'Subsurface scattering',
+    homeOrder: 7,
+  },
+  {
+    title: 'Volumetric fog and volumetric lighting',
+    status: 'implemented',
+    homeTitle: 'Volumetric fog and lighting',
+    homeOrder: 6,
+  },
+  {
+    title: 'DLSS, FSR 3.1 and XeSS upscaling',
+    detail: 'NXAevora does not include the DLSS, FSR or XeSS runtime files. The guides tell you how to add them.',
+    status: 'experimental',
+    homeTitle: 'DLSS, FSR 3.1 and XeSS',
+    homeOrder: 1,
+  },
+  {
+    title: 'Better Lighting System (BLS)',
     status: 'planned',
   },
   {
-    title: 'HDR10',
+    title: 'Ray-traced shadows, RTGI and RTAO',
     status: 'planned',
+    homeTitle: 'Ray tracing',
+    homeOrder: 1,
   },
   {
     title: 'Adjustable LoD and draw distances',
     status: 'planned',
+    homeTitle: 'Adjustable draw distances',
+    homeOrder: 2,
   },
   {
     title: 'Larger Pokemon spawn distance',
     status: 'planned',
   },
   {
-    title: 'Adjustable shadow resolution, cascades, sharpness and draw distance',
+    title: 'Shadow settings',
+    detail: 'Resolution, cascades, sharpness and draw distance.',
     status: 'planned',
   },
   {
@@ -75,5 +105,17 @@ export const features: Feature[] = [
   {
     title: 'Enhanced bloom',
     status: 'planned',
+  },
+  {
+    title: 'HDR10',
+    status: 'planned',
+    homeTitle: 'HDR10',
+    homeOrder: 3,
+  },
+  {
+    title: 'Linux x64 and macOS',
+    status: 'planned',
+    homeTitle: 'Linux x64 and macOS',
+    homeOrder: 4,
   },
 ];

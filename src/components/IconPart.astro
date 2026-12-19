@@ -1,0 +1,22 @@
+---
+import { filledParts, type IconPartName } from '../data/icon';
+
+interface Props {
+  part: IconPartName;
+  class?: string;
+  style?: string;
+}
+
+const { part, class: className, style } = Astro.props;
+const data = filledParts[part];
+const partClass: Record<IconPartName, string> = { blue: 'pb', red: 'pr', green: 'pg' };
+---
+
+<svg
+  class:list={['piece', partClass[part], className]}
+  aria-hidden="true"
+  viewBox={data.viewBox}
+  style={style}
+>
+  <path d={data.path}></path>
+</svg>

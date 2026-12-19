@@ -1,0 +1,37 @@
+---
+import { withBase } from './withBase';
+
+interface Props {
+  variant?: 'head' | 'hero';
+  class?: string;
+  title?: string;
+  intro?: string;
+}
+
+const { variant = 'head', class: className, title, intro } = Astro.props;
+const hasIntro = Boolean(intro) || Astro.slots.has('intro');
+const hasActions = Astro.slots.has('actions');
+const hasTop = Astro.slots.has('top');
+---
+
+<section class:list={['k', variant, className]}>
+  <div class="bg"><slot name="art" /></div>
+  {
+    hasTop ? (
+      <slot name="top" />
+    ) : variant === 'hero' ? (
+      <div>
+        <img class="logo" src={withBase('/images/nxaevora-logo.svg')} alt="NXAevora" />
+      </div>
+    ) : (
+      <a href={withBase('/')}>
+        <img class="logo" src={withBase('/images/nxaevora-logo.svg')} alt="NXAevora home" />
+      </a>
+    )
+  }
+  <div class="ht">
+    <h1><slot name="title">{title}</slot></h1>
+    {hasIntro && <p><slot name="intro">{intro}</slot></p>}
+    {hasActions && <div class="btns"><slot name="actions" /></div>}
+  </div>
+</section>

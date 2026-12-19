@@ -1,194 +1,187 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
 import { withBase } from '../components/withBase';
+import NoJsLink from '../components/NoJsLink.astro';
 ---
 
 <BaseLayout
   title="Download"
-  description="NXAevora has no release yet. Read the requirements, the planned Tauri launcher and the build guide for the native PC port of Pokemon Legends Arceus."
+  description="Download the nightly build of NXAevora for Windows 11 x64. Read the requirements and the steps from the zip to the game."
 >
-  <section class="panel download-panel" aria-labelledby="download-title">
-    <div class="section-head">
-      <h1 class="page-title" id="download-title">Download</h1>
-      <span class="tag tag-neutral">Coming soon</span>
-    </div>
-    <p class="page-lede">No release exists yet.</p>
-
-    <div class="download-actions">
-      <md-filled-button disabled>
-        <span class="material-symbols-rounded" slot="icon" aria-hidden="true">download</span>
-        Coming soon
+  <PageHead class="c12 green" title="Download the nightly build">
+    <Fragment slot="top">
+      <div class="top">
+        <a class="logo-chip" href={withBase('/')}>
+          <img class="logo" src={withBase('/images/nxaevora-logo.svg')} alt="NXAevora home" />
+        </a>
+        <span class="s ic" aria-hidden="true">bedtime</span>
+      </div>
+    </Fragment>
+    <Fragment slot="intro"><span data-n="line">The newest engine build for Windows 11 x64.</span></Fragment>
+    <Fragment slot="actions">
+      <md-filled-button class="lg on-green" href="https://github.com/nxaevora/NXAevora-Nightly/releases/latest">
+        <span class="s" aria-hidden="true" {...{ slot: 'icon' }}>download</span>
+        Get the nightly build
       </md-filled-button>
-      <md-text-button href="https://github.com/nxaevora/nxaevora-main/releases">
-        Watch releases on GitHub
-      </md-text-button>
-    </div>
-  </section>
+      <NoJsLink href="https://github.com/nxaevora/NXAevora-Nightly/releases/latest">Get the nightly build</NoJsLink>
+      <md-outlined-button class="lg download-all" href="https://github.com/nxaevora/NXAevora-Nightly/releases">
+        All nightly builds
+      </md-outlined-button>
+      <NoJsLink href="https://github.com/nxaevora/NXAevora-Nightly/releases">All nightly builds</NoJsLink>
+    </Fragment>
+  </PageHead>
 
-  <section class="panel requirements-panel" aria-labelledby="requirements-title">
-    <h2 id="requirements-title">Requirements</h2>
-    <ul class="row-list req-list">
+  <section class="k c7 panel">
+    <h2 class="m">Requirements</h2>
+    <ul class="rows">
       <li>
-        <div>
-          <span class="row-title">Windows 11 x64</span>
-        </div>
+        <h3>Windows 11 x64</h3>
       </li>
       <li>
-        <div>
-          <span class="row-title">A GPU with Vulkan 1.3 support</span>
-        </div>
+        <h3>A GPU with Vulkan 1.3</h3>
       </li>
       <li>
-        <div>
-          <span class="row-title">Decrypted game sources, base game and v1.1.1 update</span>
-          <span class="row-detail">RomFS, ExeFS and control.nacp, dumped from your own copy.</span>
-        </div>
+        <h3>Your own copy of the game</h3>
+        <p>Dumped and decrypted: ExeFS, RomFS and control.nacp, with the base game and the v1.1.1 update. NSP and XCI files are not accepted.</p>
       </li>
     </ul>
-    <p class="section-note">NXAevora contains no game files. Do not ask for them and do not share them.</p>
   </section>
 
-  <section class="panel launcher-panel" aria-labelledby="launcher-title">
-    <div class="section-head">
-      <h2 id="launcher-title">The launcher</h2>
-      <span class="tag tag-planned">Planned</span>
-    </div>
-    <p class="page-lede">A separate launcher made with Tauri.</p>
-
-    <div class="launcher-grid">
-      <ol class="launch-steps">
-        <li>
-          <span class="step-title">Choose the game folders</span>
-          <span class="step-detail">You select the decrypted ExeFS and RomFS folders. The launcher never copies or uploads them.</span>
-        </li>
-        <li>
-          <span class="step-title">Check the files</span>
-          <span class="step-detail">The launcher checks the game files and the mod folder.</span>
-        </li>
-        <li>
-          <span class="step-title">Recompile and start</span>
-          <span class="step-detail">The launcher starts the recompile, shows its progress, then starts the game.</span>
-        </li>
-      </ol>
-
-      <dl class="launch-facts">
-        <div>
-          <dt>Settings</dt>
-          <dd>Language, resolution and input.</dd>
-        </div>
-        <div>
-          <dt>Mods</dt>
-          <dd>Mods are managed from the launcher.</dd>
-        </div>
-        <div>
-          <dt>Runtime DLLs</dt>
-          <dd>They ship with the launcher, so no other tool must be installed.</dd>
-        </div>
-      </dl>
+  <section class="k c5 alpha">
+    <span class="s ic" aria-hidden="true">bug_report</span>
+    <div>
+      <h2 class="m">No stable release yet</h2>
+      <p>A nightly build passed the build and the tests, but nobody has played the game with it. The program is not signed, so Windows SmartScreen can show a warning.</p>
     </div>
   </section>
 
-  <section class="panel build-panel" aria-labelledby="build-title">
-    <h2 id="build-title">Build it yourself now</h2>
-    <p class="section-note">Windows, MSYS2 and the CLANG64 environment. <a class="inline-link" href="https://github.com/nxaevora/nxaevora-main/blob/main/docs/build/engine-build.md">Open the build guide</a></p>
+  <section class="k c12 open">
+    <h2>From the zip to the game</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Check the zip</h3>
+          <p class="v">The result must match the first word of the .sha256 file. The letter case can differ.</p>
+        </div>
+        <pre>Get-FileHash .\NXAevora-windows-x86_64.zip -Algorithm SHA256</pre>
+      </li>
+      <li>
+        <div>
+          <h3>Recompile your game</h3>
+          <p class="v">Give the engine the folder that holds your exefs, romfs and control.nacp.</p>
+        </div>
+        <pre>NXAevora/bin/nxaevora-engine.exe recompile "C:/path/to/game folder" --outdir game/recompiled</pre>
+      </li>
+      <li>
+        <div>
+          <h3>Start the game</h3>
+          <p class="v">Press F2 in the game to open the engine menu.</p>
+        </div>
+        <pre>NXAevora/bin/nxaevora-engine.exe run game/recompiled/01001F5010DFA000</pre>
+      </li>
+    </ol>
+    <div class="btns steps-actions">
+      <md-filled-tonal-button class="lg" href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/how-to-recompile.md">
+        <span class="s" slot="icon" aria-hidden="true">menu_book</span>
+        Read the recompile guide
+      </md-filled-tonal-button>
+      <NoJsLink href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/how-to-recompile.md">Read the recompile guide</NoJsLink>
+      <md-text-button class="lg" href="https://github.com/nxaevora/NXAevora/blob/main/docs/build/engine-build.md">
+        Build the engine yourself
+      </md-text-button>
+      <NoJsLink href="https://github.com/nxaevora/NXAevora/blob/main/docs/build/engine-build.md">Build the engine yourself</NoJsLink>
+    </div>
   </section>
 
-  <section class="panel legal-panel" aria-labelledby="legal-title">
-    <h2 id="legal-title">Legal notes</h2>
-    <p class="section-note">You must own the game to use NXAevora. NXAevora does not give game files.</p>
-    <a class="text-link legal-link" href={withBase('/legal/')}>Legal</a>
+  <section class="k c12 panel">
+    <div class="top">
+      <h2 class="m">Launcher</h2>
+      <span class="tag planned">Planned</span>
+    </div>
+    <p class="v launcher-note">A launcher made with Tauri is in development. Until it exists, you use the engine from the command line.</p>
   </section>
 </BaseLayout>
 
 <style>
-  .download-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    margin-top: 28px;
+  .download-all {
+    --md-outlined-button-label-text-color: var(--nx-color-on-green);
+    --md-outlined-button-outline-color: var(--nx-color-on-green);
+    --md-outlined-button-hover-label-text-color: var(--nx-color-on-green);
+    --md-outlined-button-focus-label-text-color: var(--nx-color-on-green);
+    --md-outlined-button-pressed-label-text-color: var(--nx-color-on-green);
+    --md-outlined-button-pressed-outline-color: var(--nx-color-on-green);
+    --md-outlined-button-hover-state-layer-color: var(--nx-color-on-green);
+    --md-outlined-button-pressed-state-layer-color: var(--nx-color-on-green);
   }
 
-  .download-panel .tag {
-    align-self: center;
+  .steps {
+    counter-reset: n;
+    margin-top: 40px;
+    display: grid;
+    gap: 40px;
   }
 
-  .legal-link {
+  .steps li {
+    counter-increment: n;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 5fr) minmax(0, 7fr);
+    gap: 8px 32px;
+  }
+
+  .steps li::before {
+    content: counter(n);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: var(--md-sys-typescale-headline-small-size);
+    font-weight: 500;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .steps p {
+    margin-top: 4px;
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+  }
+
+  .steps-actions {
+    margin-top: 40px;
+  }
+
+  .launcher-note {
     margin-top: 12px;
+    max-width: 68ch;
   }
 
-  .download-actions md-filled-button .material-symbols-rounded {
-    font-size: 18px;
-    line-height: 1;
-  }
+  @media (max-width: 1100px) {
+    .steps li {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
 
-  .req-list {
-    margin-top: 24px;
-  }
-
-  .launcher-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 32px;
-    margin-top: 24px;
-  }
-
-  .launch-steps {
-    display: grid;
-    gap: 16px;
-    margin: 0;
-    padding-left: 24px;
-  }
-
-  .launch-steps > li {
-    padding-left: 6px;
-  }
-
-  .launch-steps > li::marker {
-    color: var(--md-sys-color-on-surface-variant);
-    font-weight: 500;
-  }
-
-  .step-title {
-    display: block;
-    font-size: var(--md-sys-typescale-title-medium-size);
-    line-height: var(--md-sys-typescale-title-medium-line-height);
-    font-weight: 500;
-  }
-
-  .step-detail {
-    display: block;
-    max-width: 60ch;
-    margin-top: 2px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-medium-size);
-    line-height: var(--md-sys-typescale-body-medium-line-height);
-  }
-
-  .launch-facts {
-    display: grid;
-    align-content: start;
-    gap: 16px;
-    margin: 0;
-  }
-
-  .launch-facts dt {
-    font-size: var(--md-sys-typescale-title-small-size);
-    line-height: var(--md-sys-typescale-title-small-line-height);
-    font-weight: 500;
-  }
-
-  .launch-facts dd {
-    margin: 2px 0 0;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-medium-size);
-    line-height: var(--md-sys-typescale-body-medium-line-height);
+    .steps pre {
+      grid-column: 2;
+    }
   }
 
   @media (max-width: 760px) {
-    .launcher-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+    .steps li {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 12px 16px;
+    }
+
+    .steps li::before {
+      width: 40px;
+      height: 40px;
+      font-size: var(--nx-type-intro-compact-size);
+    }
+
+    .steps pre {
+      grid-column: 1 / -1;
+      padding: 16px;
     }
   }
 </style>

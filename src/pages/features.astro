@@ -1,161 +1,146 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { features, statusLabels } from '../data/features';
+import PageHead from '../components/PageHead.astro';
+import IconPart from '../components/IconPart.astro';
+import NoJsLink from '../components/NoJsLink.astro';
+import { features } from '../data/features';
+
+const implemented = features.filter((feature) => feature.status === 'implemented');
+const experimental = features.filter((feature) => feature.status === 'experimental');
+const planned = features.filter((feature) => feature.status === 'planned');
 ---
 
 <BaseLayout
   title="Features"
   description="What NXAevora does now, what is experimental, and what is planned for the native PC port of Pokemon Legends Arceus."
 >
-  <section class="panel features-panel" aria-labelledby="features-title">
-    <h1 class="page-title" id="features-title">Features</h1>
-    <p class="page-lede">Each feature has its state from the main repository.</p>
+  <PageHead
+    title="Features"
+    intro="What the engine does now, what is experimental and what is planned."
+  >
+    <Fragment slot="art">
+      <IconPart part="blue" style="width:400px;right:60px;top:-70px" />
+    </Fragment>
+  </PageHead>
 
-    <md-chip-set class="filter-bar" aria-label="Filter features by state">
-      <md-filter-chip label="All" data-filter="all" selected></md-filter-chip>
-      <md-filter-chip label="Implemented" data-filter="implemented"></md-filter-chip>
-      <md-filter-chip label="Experimental" data-filter="experimental"></md-filter-chip>
-      <md-filter-chip label="Planned" data-filter="planned"></md-filter-chip>
-    </md-chip-set>
-
-    <p class="visually-hidden" role="status" id="filter-status"></p>
-
-    <ul class="row-list feature-list">
+  <section class="k c7 impl">
+    <div class="top">
+      <h2>Implemented</h2>
+      <span class="s ic" aria-hidden="true">check</span>
+    </div>
+    <ul class="rows">
       {
-        features.map((feature) => (
-          <li data-state={feature.status}>
-            <div>
-              <span class="row-title">{feature.title}</span>
-              {feature.detail && <span class="row-detail">{feature.detail}</span>}
-            </div>
-            <span class={`tag tag-${feature.status}`}>{statusLabels[feature.status]}</span>
+        implemented.map((feature) => (
+          <li>
+            <h3>{feature.title}</h3>
+            {feature.detail && <p>{feature.detail}</p>}
           </li>
         ))
       }
     </ul>
+  </section>
 
-    <p class="section-note">
-      Plans for the native port are in the <a class="inline-link" href="https://github.com/nxaevora/nxaevora-main/blob/main/ROADMAP.md">roadmap</a>.
-    </p>
+  <section class="k c5 exp col">
+    <span class="s ic" aria-hidden="true">science</span>
+    <div>
+      <h2>Experimental</h2>
+      {
+        experimental.map((feature) => (
+          <>
+            <h3>{feature.title}</h3>
+            {feature.detail && <p>{feature.detail}</p>}
+          </>
+        ))
+      }
+      <div class="btns">
+        <md-outlined-button class="lg exp-btn" href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/dlss.md">
+          DLSS guide
+        </md-outlined-button>
+        <NoJsLink href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/dlss.md">DLSS guide</NoJsLink>
+        <md-outlined-button class="lg exp-btn" href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/fsr-and-xess.md">
+          FSR and XeSS guide
+        </md-outlined-button>
+        <NoJsLink href="https://github.com/nxaevora/NXAevora/blob/main/docs/usage/fsr-and-xess.md">FSR and XeSS guide</NoJsLink>
+      </div>
+    </div>
+  </section>
+
+  <section class="k c12 panel planned">
+    <h2>Planned</h2>
+    <ul class="rows two">
+      {
+        planned.map((feature) => (
+          <li>
+            <h3>{feature.title}</h3>
+            {feature.detail && <p>{feature.detail}</p>}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="btns">
+      <md-filled-tonal-button class="lg" href="https://github.com/nxaevora/NXAevora/blob/main/ROADMAP.md">
+        Read the roadmap
+      </md-filled-tonal-button>
+      <NoJsLink href="https://github.com/nxaevora/NXAevora/blob/main/ROADMAP.md">Read the roadmap</NoJsLink>
+    </div>
   </section>
 </BaseLayout>
 
-<script>
-  interface FilterChipElement extends HTMLElement {
-    selected: boolean;
-  }
-
-  const chips = document.querySelectorAll<FilterChipElement>('.filter-bar md-filter-chip');
-  const rows = document.querySelectorAll<HTMLElement>('.feature-list > li');
-  const status = document.getElementById('filter-status');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const showState = (state: string): void => {
-    rows.forEach((row) => {
-      row.hidden = state !== 'all' && row.dataset.state !== state;
-    });
-  };
-
-  const setRowNames = (on: boolean): void => {
-    rows.forEach((row, index) => {
-      if (on) {
-        row.style.setProperty('view-transition-name', `feature-row-${index + 1}`);
-      } else {
-        row.style.removeProperty('view-transition-name');
-      }
-    });
-  };
-
-  let currentTransition: ViewTransition | null = null;
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((other) => {
-        other.selected = other === chip;
-      });
-
-      const state = chip.dataset.filter ?? 'all';
-      if (status) {
-        status.textContent =
-          state === 'all'
-            ? 'All features are visible.'
-            : `Features with the state ${chip.getAttribute('label') ?? ''} are visible.`;
-      }
-
-      if (!('startViewTransition' in document) || reduceMotion.matches) {
-        showState(state);
-        return;
-      }
-
-      setRowNames(true);
-      document.documentElement.classList.add('is-filtering');
-      const transition = document.startViewTransition(() => showState(state));
-      currentTransition = transition;
-      void transition.finished.finally(() => {
-        // A newer click started its own transition: leave its row names and class in place.
-        if (currentTransition !== transition) return;
-        currentTransition = null;
-        setRowNames(false);
-        document.documentElement.classList.remove('is-filtering');
-      });
-    });
-  });
-</script>
-
 <style>
-  .filter-bar {
-    margin-top: 24px;
+  .impl {
+    background: var(--nx-color-implemented-container);
+    color: var(--nx-color-on-implemented);
   }
 
-  .feature-list {
-    margin-top: 16px;
-  }
-</style>
-
-<style is:global>
-  html.is-filtering .site-header,
-  html.is-filtering .page-bg,
-  html.is-filtering main,
-  html.is-filtering .nav-indicator,
-  html.is-filtering .primary-nav a {
-    view-transition-name: none;
+  .impl .ic {
+    background: var(--nx-color-green);
+    color: var(--nx-color-on-green);
   }
 
-  html.is-filtering::view-transition-group(*) {
-    animation-duration: var(--md-sys-motion-duration-medium1);
-    animation-timing-function: var(--md-sys-motion-easing-emphasized);
+  .exp {
+    border-radius: var(--nx-shape-leaf) var(--nx-shape-extra-large) var(--nx-shape-extra-large) var(--nx-shape-extra-large);
+    background: var(--nx-color-experimental-container);
+    color: var(--nx-color-on-experimental-container);
   }
 
-  html.is-filtering::view-transition-old(*) {
-    animation-name: nx-fade-out;
-    animation-duration: var(--md-sys-motion-duration-short2);
-    animation-timing-function: var(--md-sys-motion-easing-emphasized-accelerate);
-    animation-fill-mode: both;
+  .exp .ic {
+    align-self: flex-end;
+    background: var(--nx-color-red);
+    color: var(--nx-color-on-red);
   }
 
-  html.is-filtering::view-transition-new(*) {
-    animation-name: nx-fade-in;
-    animation-duration: var(--md-sys-motion-duration-short4);
-    animation-delay: var(--md-sys-motion-duration-short2);
-    animation-timing-function: var(--md-sys-motion-easing-emphasized-decelerate);
-    animation-fill-mode: both;
+  .exp h3 {
+    margin-top: 20px;
   }
 
-  html.is-filtering::view-transition-old(root) {
-    display: none;
+  .exp p {
+    margin-top: 8px;
   }
 
-  html.is-filtering::view-transition-new(root) {
-    animation: none;
-    opacity: 1;
+  .exp-btn {
+    --md-outlined-button-label-text-color: var(--nx-color-on-experimental-container);
+    --md-outlined-button-outline-color: var(--nx-color-on-experimental-container);
+    --md-outlined-button-hover-label-text-color: var(--nx-color-on-experimental-container);
+    --md-outlined-button-focus-label-text-color: var(--nx-color-on-experimental-container);
+    --md-outlined-button-pressed-label-text-color: var(--nx-color-on-experimental-container);
+    --md-outlined-button-pressed-outline-color: var(--nx-color-on-experimental-container);
+    --md-outlined-button-hover-state-layer-color: var(--nx-color-on-experimental-container);
+    --md-outlined-button-pressed-state-layer-color: var(--nx-color-on-experimental-container);
   }
 
-  @keyframes nx-fade-in {
-    from {
-      opacity: 0;
+  .planned .btns {
+    margin-top: 40px;
+  }
+
+  @media (max-width: 1100px) {
+    .exp {
+      min-height: 320px;
     }
-    to {
-      opacity: 1;
+  }
+
+  @media (max-width: 760px) {
+    .exp {
+      border-radius: var(--nx-shape-leaf-compact) var(--nx-shape-large) var(--nx-shape-large) var(--nx-shape-large);
     }
   }
 </style>

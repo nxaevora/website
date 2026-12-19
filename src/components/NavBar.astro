@@ -1,0 +1,359 @@
+---
+import { withBase } from './withBase';
+
+const links = [
+  { label: 'Home', href: '/', icon: 'home' },
+  { label: 'Features', href: '/features/', icon: 'tune' },
+  { label: 'Download', href: '/download/', icon: 'download' },
+  { label: 'Blog', href: '/blog/', icon: 'article' },
+  { label: 'FAQ', href: '/faq/', icon: 'help' },
+  { label: 'Community', href: '/community/', icon: 'group' },
+  { label: 'Legal', href: '/legal/', icon: 'gavel' },
+];
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const pathname = Astro.url.pathname;
+const relativePath = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+const normalized = relativePath.endsWith('/') ? relativePath : `${relativePath}/`;
+const current = normalized === '/' ? '/' : normalized.startsWith('/blog/') ? '/blog/' : normalized;
+const isMore = current === '/community/' || current === '/legal/';
+const mainLinks = links.slice(0, 5);
+const moreLinks = links.slice(5);
+---
+
+<nav class="bar" aria-label="Main">
+  {
+    mainLinks.map((link) => (
+      <a
+        class="st"
+        href={withBase(link.href)}
+        aria-current={link.href === current ? 'page' : undefined}
+        aria-label={link.label}
+      >
+        <span class="s" aria-hidden="true">{link.icon}</span>
+        {link.label}
+      </a>
+    ))
+  }
+  {
+    moreLinks.map((link) => (
+      <a
+        class="st x"
+        href={withBase(link.href)}
+        aria-current={link.href === current ? 'page' : undefined}
+        aria-label={link.label}
+      >
+        <span class="s" aria-hidden="true">{link.icon}</span>
+        {link.label}
+      </a>
+    ))
+  }
+  <details class:list={['more', { on: isMore }]}>
+    <summary class="st" aria-label="More pages"><span class="s" aria-hidden="true">more_vert</span></summary>
+    <div>
+      {moreLinks.map((link) => (
+        <a
+          class="st"
+          href={withBase(link.href)}
+          aria-current={link.href === current ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <button type="button" class="st pz" data-motion aria-label="Pause background motion" hidden>
+        <span class="s" aria-hidden="true">pause</span>
+        <span data-motion-text>Pause background</span>
+      </button>
+    </div>
+  </details>
+  <button type="button" class="st pz x" data-motion aria-label="Pause background motion" hidden>
+    <span class="s" aria-hidden="true">pause</span>
+  </button>
+</nav>
+
+<script>
+  const more = document.querySelector<HTMLDetailsElement>('.more');
+  const summary = more?.querySelector('summary');
+  if (more && summary) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && more.open) {
+        more.open = false;
+        summary.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!more.open || !(target instanceof Node)) return;
+      if (!more.contains(target)) more.open = false;
+    });
+    window.addEventListener('pagehide', () => {
+      more.open = false;
+    });
+  }
+
+  const motionButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-motion]'));
+  if (motionButtons.length > 0) {
+    const root = document.documentElement;
+    const readStill = () => {
+      try {
+        return localStorage.getItem('nx-still') === '1';
+      } catch {
+        return root.classList.contains('still');
+      }
+    };
+    const setStill = (still: boolean) => {
+      root.classList.toggle('still', still);
+      for (const button of motionButtons) {
+        button.setAttribute('aria-label', still ? 'Play background motion' : 'Pause background motion');
+        const symbol = button.querySelector('.s');
+        if (symbol) symbol.textContent = still ? 'play_arrow' : 'pause';
+        const text = button.querySelector('[data-motion-text]');
+        if (text) text.textContent = still ? 'Play background' : 'Pause background';
+      }
+    };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncControls = () => {
+      for (const button of motionButtons) button.hidden = reducedMotion.matches;
+    };
+    setStill(readStill());
+    syncControls();
+    reducedMotion.addEventListener('change', syncControls);
+    for (const button of motionButtons) {
+      button.addEventListener('click', () => {
+        const still = !root.classList.contains('still');
+        root.classList.toggle('still', still);
+        try {
+          localStorage.setItem('nx-still', still ? '1' : '0');
+        } catch {}
+        setStill(still);
+      });
+    }
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      const still = readStill();
+      root.classList.toggle('still', still);
+      setStill(still);
+    });
+  }
+
+  const bar = document.querySelector<HTMLElement>('.bar');
+  if (bar) {
+    let y = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const d = window.scrollY - y;
+        if (Math.abs(d) < 8) return;
+        bar.classList.toggle(
+          'off',
+          d > 0 && window.scrollY > 80 && window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 40,
+        );
+        y = window.scrollY;
+      },
+      { passive: true },
+    );
+  }
+</script>
+
+<style>
+  .bar {
+    position: fixed;
+    z-index: 3;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    border-radius: var(--nx-shape-large);
+    background: var(--md-sys-color-surface-container-highest);
+    box-shadow: var(--nx-elevation-3);
+    transition: translate var(--nx-motion-spring);
+  }
+
+  .bar a {
+    height: 48px;
+    padding: 0 18px;
+    border-radius: var(--md-sys-shape-corner-full);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--md-ref-typeface-plain);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    transition: border-radius var(--nx-motion-spring-fast);
+  }
+
+  .bar [aria-current] {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .bar .s {
+    display: none;
+  }
+
+  .bar [aria-current] .s {
+    display: block;
+    font-size: var(--nx-type-symbol-active-size);
+  }
+
+  .bar.off:not(:focus-within) {
+    translate: 0 120px;
+  }
+
+  .bar .pz {
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--md-ref-typeface-plain);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: 500;
+  }
+
+  .bar > .pz {
+    width: 48px;
+    border-radius: var(--md-sys-shape-corner-full);
+    transition: border-radius var(--nx-motion-spring-fast);
+  }
+
+  .bar .pz .s {
+    display: block;
+    font-size: var(--nx-type-symbol-size);
+  }
+
+  .more div .pz {
+    width: 100%;
+    border-radius: 0;
+    justify-content: flex-start;
+    padding: 0 16px;
+    font-size: var(--md-sys-typescale-title-medium-size);
+  }
+
+  .bar a:active,
+  .bar .pz:active,
+  .more summary:active {
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+
+  .more {
+    display: none;
+    position: relative;
+  }
+
+  .more summary {
+    list-style: none;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--md-sys-shape-corner-full);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--md-sys-color-on-surface-variant);
+    transition: border-radius var(--nx-motion-spring-fast);
+  }
+
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .bar .more .s {
+    display: block;
+    font-size: var(--nx-type-symbol-size);
+  }
+
+  .more div {
+    position: absolute;
+    right: 0;
+    bottom: 64px;
+    width: 200px;
+    padding: 8px 0;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container-high);
+    box-shadow: var(--nx-elevation-2);
+    transform-origin: 100% 100%;
+  }
+
+  .more[open] div {
+    animation: menu var(--nx-motion-spring-fast);
+  }
+
+  .more div a {
+    width: auto;
+    border-radius: 0;
+    justify-content: flex-start;
+    padding: 0 16px;
+    font-size: var(--md-sys-typescale-title-medium-size);
+  }
+
+  .more div a[aria-current] {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  @keyframes menu {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .bar {
+      bottom: 16px;
+      gap: 0;
+    }
+
+    .bar a {
+      padding: 0 12px;
+      width: 48px;
+      justify-content: center;
+      font-size: 0;
+      gap: 0;
+    }
+
+    .bar .s {
+      display: block;
+      font-size: var(--nx-type-symbol-size);
+    }
+
+    .bar .x {
+      display: none;
+    }
+
+    .more {
+      display: block;
+    }
+
+    .more.on summary {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar .pz {
+      display: none !important;
+    }
+
+    .bar,
+    .bar a,
+    .bar .pz,
+    .more summary,
+    .more[open] div {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

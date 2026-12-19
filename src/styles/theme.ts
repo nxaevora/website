@@ -72,12 +72,13 @@ export function themeCss(): string {
     '--nx-color-blue': argbFromHex(SEED),
     '--nx-color-red': argbFromHex(RED),
     '--nx-color-green': argbFromHex(GREEN),
+    '--nx-color-on-green': argbFromHex('#1A2A00'),
+    '--nx-color-on-red': argbFromHex('#2A0000'),
     '--nx-color-implemented-container': green.tone(30),
     '--nx-color-on-implemented-container': green.tone(90),
+    '--nx-color-on-implemented': argbFromHex('#E4FFB0'),
     '--nx-color-experimental-container': red.tone(30),
     '--nx-color-on-experimental-container': red.tone(90),
-    '--nx-color-alert-container': red.tone(30),
-    '--nx-color-on-alert-container': red.tone(90),
   };
 
   const customLines = declarations(
@@ -91,10 +92,39 @@ export function themeCss(): string {
 
 ${colorLines}
 ${customLines}
-  --nx-elevation-3: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
-  --nx-state-hover: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
-  --nx-state-focus: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
-  --nx-state-pressed: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+  --nx-elevation-2: 0 2px 6px 2px rgb(0 0 0 / 0.3);
+  --nx-elevation-3: 0 4px 8px 3px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.5);
+
+  --nx-shape-rounded: 24px;
+  --nx-shape-window: 20px;
+  --nx-shape-leaf: 160px;
+  --nx-shape-leaf-compact: 96px;
+  --nx-shape-large: 32px;
+  --nx-shape-extra-large: 48px;
+
+  --nx-motion-spring-duration: 500ms;
+  --nx-motion-spring-fast-duration: 350ms;
+  --nx-motion-spring-slow-duration: 650ms;
+  --nx-motion-fx-duration: 200ms;
+  --nx-motion-easing-spring: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --nx-motion-easing-spring-fast: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --nx-motion-easing-spring-slow: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --nx-motion-easing-fx: cubic-bezier(0.34, 0.8, 0.34, 1);
+  --nx-motion-spring: var(--nx-motion-spring-duration) var(--nx-motion-easing-spring);
+  --nx-motion-spring-fast: var(--nx-motion-spring-fast-duration) var(--nx-motion-easing-spring-fast);
+  --nx-motion-spring-slow: var(--nx-motion-spring-slow-duration) var(--nx-motion-easing-spring-slow);
+  --nx-motion-fx: var(--nx-motion-fx-duration) var(--nx-motion-easing-fx);
+  --nx-motion-easing-drift: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --nx-motion-duration-vt-out: 120ms;
+  --nx-motion-duration-vt-in: 240ms;
+  --nx-motion-duration-page-out: 100ms;
+  --nx-motion-duration-page-in: 240ms;
+  --nx-motion-delay-page-in: 90ms;
+  --nx-motion-delay-piece-2: 40ms;
+  --nx-motion-delay-piece-3: 80ms;
+  --nx-motion-delay-join-2: 70ms;
+  --nx-motion-delay-join-3: 140ms;
+  --nx-motion-easing-page-out: cubic-bezier(0.3, 0, 1, 1);
 
   --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
   --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
@@ -114,6 +144,31 @@ ${customLines}
   --md-sys-motion-duration-long4: 600ms;
 
   --md-ref-typeface-plain: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --nx-typeface-mono: Consolas, "Cascadia Mono", monospace;
+  --nx-typeface-icon: "Material Symbols Rounded";
+
+  --nx-type-display-size: 72px;
+  --nx-type-hero-line-height: 78px;
+  --nx-type-page-line-height: 80px;
+  --nx-type-intro-size: 22px;
+  --nx-type-intro-line-height: 30px;
+  --nx-type-intro-compact-size: 18px;
+  --nx-type-intro-compact-line-height: 26px;
+  --nx-type-prose-size: 18px;
+  --nx-type-prose-line-height: 30px;
+  --nx-type-answer-line-height: 26px;
+  --nx-type-hero-compact-size: 36px;
+  --nx-type-hero-compact-line-height: 42px;
+  --nx-type-card-title-compact-size: 20px;
+  --nx-type-card-title-compact-line-height: 28px;
+  --nx-type-question-compact-size: 18px;
+  --nx-type-question-compact-line-height: 24px;
+  --nx-type-icon-large: 60px;
+  --nx-type-icon-compact: 40px;
+  --nx-type-symbol-size: 24px;
+  --nx-type-symbol-active-size: 20px;
+  --nx-icon-size-button: 18px;
+  --nx-icon-size-button-large: 24px;
 
   --md-sys-typescale-display-large-size: 3.5625rem;
   --md-sys-typescale-display-large-line-height: 4rem;
